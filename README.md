@@ -43,3 +43,56 @@ const message = {
   },
 };
 ```
+
+<!-- docs:arquitectura -->
+
+---
+
+# Arquitectura del proyecto
+
+## Stack
+
+- Bun
+- TypeScript
+- Zod 4.2.1
+
+## Arquitectura
+
+- Flujo: mensaje → Zod → handler → `TicketQueueService` → store → broadcast del estado.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/server.ts` | `Bun.serve` + upgrade |
+| `src/handlers/` | Despacho de mensajes |
+| `src/schemas/` | Validación Zod |
+| `src/services/ · src/store/` | Cola de tickets en memoria |
+| `src/utils/` | Formato de ids |
+
+## Puesta en marcha
+
+```bash
+bun install
+cp .env.template .env   # completar valores
+bun run dev
+```
+
+### Variables de entorno
+
+Definidas a partir de `.env.template`:
+
+- `PORT`
+- `DEFAULT_CHANNEL`
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `bun run start` | `bun src/index.ts` |
+| `bun run dev` | `bun --hot src/index.ts` |
+
+## Notas
+
+- Estado en memoria.
+- Clientes esperan puerto 3200.
